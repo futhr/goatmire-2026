@@ -61,7 +61,7 @@ fixes notebook import path traversal, widget event forwarding, shell escaping,
 and Teams authentication issues. Its image stays loopback-only and now includes
 the pinned Maude interpreter. It is built from pinned upstream source on the
 same patched Elixir/OTP runtime as the demo. `docker/livebook.mix.lock` records
-its production dependency updates, and the build rejects Hex advisories.
+its production dependency updates, and the build reports Hex advisories as warnings.
 Bun 1.3.10 is confined to that container build and regenerates the assets against
 the locked Phoenix libraries.
 
