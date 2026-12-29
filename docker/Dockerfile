@@ -75,7 +75,10 @@ COPY docker/livebook-security.patch docker/livebook.mix.lock ./
 RUN git apply livebook-security.patch && mv livebook.mix.lock mix.lock \
   && mix deps.get --only prod --check-locked \
   && { mix hex.audit || echo "warning: mix hex.audit reported advisories or could not finish"; }
-RUN mix assets.setup
+# bun 1.6.0 allows two intermediate certificates and GitHub's chain now has three.
+RUN sed -i 's/depth: 2,/depth: 4,/' deps/bun/lib/bun.ex \
+  && grep -q 'depth: 4,' deps/bun/lib/bun.ex \
+  && mix assets.setup
 RUN mix escript.build
 ENV MAUDE_PATH=/app/deps/ex_maude/priv/maude/bin/maude
 WORKDIR /data
